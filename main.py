@@ -14,4 +14,6 @@ out = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 out.mkdir(parents=True, exist_ok=True)
 source = here / "entry.jpg"
 assert source.stat().st_size <= 1_048_576, "entry image must stay under 1 MiB"
-shutil.copyfile(source, out / "entry.png")
+target = out / "entry.png"
+shutil.copyfile(source, target)
+print(f"wrote {target} ({target.stat().st_size} bytes)")
